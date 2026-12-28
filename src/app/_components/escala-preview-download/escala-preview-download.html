@@ -1,29 +1,81 @@
-<div id="preview-escala-visible" class="preview-visible">
-    <h3 style="text-align: center;">{{ titulo }} - {{ mesAno ? mesAno.split('-')[1] + '/' + mesAno.split('-')[0] : '' }}</h3>
+<div class="preview-toolbar">
+  <span class="preview-toolbar-label">Visualização do download:</span>
+  <div class="preview-modo-toggle" role="group" aria-label="Modo de visualização">
+    <button
+      type="button"
+      class="modo-btn"
+      [class.modo-btn-active]="modoExibicao === 'tabela'"
+      (click)="modoExibicao = 'tabela'"
+    >
+      Tabela
+    </button>
+    <button
+      type="button"
+      class="modo-btn"
+      [class.modo-btn-active]="modoExibicao === 'cards'"
+      (click)="modoExibicao = 'cards'"
+    >
+      Cards (WhatsApp 1080×1080)
+    </button>
+  </div>
+</div>
+
+@if (modoExibicao === 'tabela') {
+  <div id="preview-escala-visible" class="preview-visible">
+    <h3 class="preview-table-title">{{ tituloMesAnoTabela() }}</h3>
     <table class="escala-table">
-    <thead>
-        <tr style="background:#eee;">
-        <th style="border:1px solid #ccc;padding:8px;">Dia</th>
-        <th *ngFor="let campo of campos" style="border:1px solid #ccc;padding:8px;">{{ campo.label }}</th>
+      <thead>
+        <tr>
+          <th>Dia</th>
+          <th *ngFor="let campo of campos">{{ campo.label }}</th>
         </tr>
-    </thead>
-    <tbody>
+      </thead>
+      <tbody>
         <tr *ngFor="let dia of dias">
-        <td style="border:1px solid #ccc;padding:8px;">{{ dia.dia }}</td>
-        <td *ngFor="let campo of campos" style="border:1px solid #ccc;padding:8px;">
+          <td>{{ dia.dia }}</td>
+          <td *ngFor="let campo of campos">
             <ng-container *ngIf="campo.listaMultipla; else unico">
-            <span *ngFor="let item of dia[campo.label]; let idx = index">
+              <span *ngFor="let item of dia[campo.label]; let idx = index">
                 {{ item }}<span *ngIf="idx < dia[campo.label].length - 1">, </span>
-            </span>
+              </span>
             </ng-container>
             <ng-template #unico>
-            {{ dia[campo.label] }}
+              {{ dia[campo.label] }}
             </ng-template>
-        </td>
+          </td>
         </tr>
-    </tbody>
+      </tbody>
     </table>
-</div>
-<!-- overlay opcional para visualizar área segura (remova se não quiser ver) -->
-<div class="safe-circle-overlay" aria-hidden="true"></div>
-<button class="btn-baixar-img" (click)="baixarImagem()">Baixar Imagem</button>
+  </div>
+} @else {
+  <div id="preview-escala-cards" class="preview-cards-wrap" aria-label="Prévia formato WhatsApp">
+    <div class="preview-cards export-cards-1080 preview-cards-scaled">
+      <header class="export-cards-header">
+        <div class="export-cards-header-row">
+          <h1 class="export-cards-title">{{ tituloExportacao() }}</h1>
+          <span class="export-cards-brand">{{ marca }}</span>
+        </div>
+        <p class="export-cards-period">{{ periodoExportacao() }}</p>
+      </header>
+      <div class="export-cards-list" [style.--card-count]="dias.length || 1">
+        <article class="export-day-card" *ngFor="let dia of dias">
+          <div class="export-day-date">
+            <span class="export-day-num">{{ numeroDoDia(dia.dia) }}</span>
+            <span class="export-day-week">DOM</span>
+          </div>
+          <div class="export-day-body">
+            <p class="export-day-line" *ngFor="let campo of campos">
+              <span class="export-day-line-ico">{{ iconeCampo(campo) }}</span>
+              <span class="export-day-line-text">{{ campo.label }}: {{ valorCampo(dia, campo) }}</span>
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <p class="preview-cards-hint">Prévia redimensionada; o PNG baixado é 1080×1080 px.</p>
+  </div>
+}
+
+<button type="button" class="btn-baixar-img" (click)="baixarImagem()">
+  Baixar PNG{{ modoExibicao === 'cards' ? ' 1080×1080' : '' }}
+</button>

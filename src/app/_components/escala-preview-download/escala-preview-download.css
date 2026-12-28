@@ -1,83 +1,297 @@
-/* preview responsivo para tela */
+/* --- Toolbar --- */
+.preview-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 16px;
+  justify-content: center;
+}
+
+.preview-toolbar-label {
+  font-size: 0.95rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+.preview-modo-toggle {
+  display: inline-flex;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.modo-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.modo-btn:hover {
+  background: #e2e8f0;
+}
+
+.modo-btn-active {
+  background: #1d71d8;
+  color: #fff;
+}
+
+.modo-btn-active:hover {
+  background: #185bb0;
+}
+
+/* --- Tabela (tela) --- */
 .preview-visible {
   width: 100%;
-  max-width: 900px;   /* tamanho máximo no desktop */
+  max-width: 900px;
   margin: 0 auto;
   padding: 16px;
   box-sizing: border-box;
   background: #fff;
-  font-family: Arial, Helvetica, "Segoe UI", sans-serif;
+  font-family: Inter, Arial, Helvetica, "Segoe UI", sans-serif;
   color: #222;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
 }
 
-/* tabela responsiva */
-.escala-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 16px; /* menor no mobile */
-  table-layout: auto;
+.preview-table-title {
+  text-align: center;
+  font-size: 1.15rem;
+  margin: 0 0 12px;
 }
 
-.escala-table th,
-.escala-table td {
-  border: 1px solid #ccc;
-  padding: 8px;
-  text-align: left;
-}
-
-/* ajustar fonte em telas pequenas */
-@media (max-width: 480px) {
-  .escala-table { font-size: 12px; }
-  .preview-visible { padding: 8px; }
-}
-
-/* ajuste da tabela para ficar legível no quadrado */
 .escala-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 16px;
+  table-layout: auto;
+}
+
+.escala-table thead tr {
+  background: #f1f5f9;
 }
 
 .escala-table th,
 .escala-table td {
-  border: 1px solid #ccc;
+  border: 1px solid #cbd5e1;
   padding: 8px;
   text-align: left;
 }
 
-/* overlay visual opcional mostrando o corte circular do WhatsApp */
-.safe-circle-overlay {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  border-radius: 50%;
-  box-shadow: 0 0 0 10000px rgba(255,255,255,0.0) inset; /* transparente: só forma a máscara circular */
-  /* se quiser APENAS visualizar a borda do círculo, descomente: */
-  /* outline: 4px dashed rgba(0,0,0,0.08); */
+@media (max-width: 480px) {
+  .escala-table {
+    font-size: 12px;
+  }
+  .preview-visible {
+    padding: 8px;
+  }
 }
 
+/* --- Cards: prévia na tela (escala) --- */
+.preview-cards-wrap {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.preview-cards-scaled {
+  transform: scale(0.39);
+  transform-origin: top center;
+  margin-bottom: -640px;
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.12);
+}
+
+.preview-cards-hint {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 8px 0 0;
+}
+
+/* --- Layout cards 1080×1080 (export + estrutura) --- */
+.export-square-offscreen {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.export-square-tabela {
+  padding: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.export-inner-tabela {
+  width: 100%;
+  max-width: 936px;
+  box-sizing: border-box;
+}
+
+.export-inner-tabela .escala-table {
+  font-size: 22px;
+}
+
+.export-inner-tabela .escala-table th,
+.export-inner-tabela .escala-table td {
+  padding: 12px 10px;
+}
+
+.export-cards-1080 {
+  width: 1080px;
+  height: 1080px;
+  box-sizing: border-box;
+  padding: 44px 40px 40px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  border: 3px solid #0f172a;
+}
+
+.export-cards-header {
+  flex-shrink: 0;
+  padding-bottom: 16px;
+  border-bottom: 3px solid #0f172a;
+  margin-bottom: 18px;
+}
+
+.export-cards-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.export-cards-title {
+  margin: 0;
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.export-cards-brand {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #1d71d8;
+  white-space: nowrap;
+}
+
+.export-cards-period {
+  margin: 10px 0 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #334155;
+}
+
+.export-cards-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(12px + (5 - min(var(--card-count, 5), 5)) * 2px);
+  min-height: 0;
+  justify-content: flex-start;
+}
+
+.export-day-card {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 2px solid #334155;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.export-day-date {
+  flex: 0 0 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid #334155;
+  background: #f1f5f9;
+  padding: 8px 4px;
+}
+
+.export-day-num {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  color: #0f172a;
+}
+
+.export-day-week {
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #475569;
+}
+
+.export-day-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 18px;
+  gap: 6px;
+  min-width: 0;
+}
+
+.export-day-line {
+  margin: 0;
+  font-size: calc(26px - max(0, var(--card-count, 5) - 5) * 1.2px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1e293b;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.preview-cards .export-day-line {
+  font-size: calc(24px - max(0, var(--card-count, 5) - 5) * 1px);
+}
+
+.export-day-line-ico {
+  flex-shrink: 0;
+}
+
+.export-day-line-text {
+  word-break: break-word;
+}
 
 button.btn-baixar-img {
-  margin-top: 40px;
+  display: block;
+  margin: 24px auto 0;
+  padding: 12px 20px;
   color: #1d71d8;
   background: #e3eafc;
   font-weight: 600;
   border: 1px solid #b3c6e0;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
 }
+
 button.btn-baixar-img:hover {
   background: #cfd8dc;
   color: #1a2330;
-}
-@media (max-width: 600px) {
-  #preview-visible {
-    padding: 10px 2px 8px 2px;
-  }
-  th, td {
-    font-size: 0.92rem;
-    padding: 6px 2px;
-  }
 }

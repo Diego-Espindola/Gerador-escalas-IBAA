@@ -19,9 +19,9 @@ export class EscalaLouvorPage {
   listaMusicos: string[] = ['Diego', 'Vilson', 'Cristian', 'Luis', 'João Pedro'];
   dias: Array<any> = [];
   campos = [
-    { label: 'Vocal', listaMultipla: true, lista: this.listaVocal },
-    { label: 'Ministro', listaMultipla: false, lista: this.listaMinistro },
-    { label: 'Músicos', listaMultipla: true, lista: this.listaMusicos }
+    { label: 'Ministro', listaMultipla: false, lista: this.listaMinistro, icone: '🧭' },
+    { label: 'Vocal', listaMultipla: true, lista: this.listaVocal, icone: '🎤' },
+    { label: 'Músicos', listaMultipla: true, lista: this.listaMusicos, icone: '🎸' },
   ];
 
   adicionarDia() {
@@ -58,18 +58,5 @@ export class EscalaLouvorPage {
 
   setMinistro(diaIndex: number, nome: string) {
     this.dias[diaIndex].ministro = nome;
-  }
-
-  async gerarImagem() {
-    const html2canvas = (await import('html2canvas')).default;
-    const escalaElement = document.getElementById('preview-escala');
-    if (escalaElement) {
-      html2canvas(escalaElement).then((canvas: HTMLCanvasElement) => {
-        const link = document.createElement('a');
-        link.download = `escala-louvor-${this.mesAno}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-      });
-    }
   }
 }

@@ -18,7 +18,7 @@ export class EscalaMidiaPage {
   dias: Array<any> = [];
   listaMidianitas : string[] = ['Fernando', 'Carol', 'Rafaela', 'Ana Julia', 'Maria Fernanda', 'Kauã', 'Brenda', 'Paola', 'Marcos', 'Diego'];
   campos: EscalaCampo[] = [
-    { label: 'Fotos e Postagens', listaMultipla: true, lista: this.listaMidianitas },
-    { label: 'Datashow', listaMultipla: true, lista: this.listaMidianitas }
+    { label: 'Fotos e Postagens', listaMultipla: true, lista: this.listaMidianitas, icone: '📸' },
+    { label: 'Datashow', listaMultipla: true, lista: this.listaMidianitas, icone: '🖥️' },
   ];
 }
