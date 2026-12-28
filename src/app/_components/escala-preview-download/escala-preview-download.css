@@ -95,15 +95,27 @@
 
 /* --- Cards: prévia na tela (escala) --- */
 .preview-cards-wrap {
-  max-width: 420px;
+  max-width: 100%;
   margin: 0 auto;
 }
 
-.preview-cards-scaled {
-  transform: scale(0.39);
-  transform-origin: top center;
-  margin-bottom: -640px;
+/* Recorta o layout 1080px: transform não reduz o espaço ocupado no fluxo do documento. */
+.preview-cards-viewport {
+  --preview-card-scale: 0.39;
+  width: calc(1080px * var(--preview-card-scale));
+  max-width: 100%;
+  height: calc(1080px * var(--preview-card-scale));
+  margin: 0 auto;
+  overflow: hidden;
   box-shadow: 0 8px 32px rgba(15, 23, 42, 0.12);
+}
+
+.preview-cards-scaled {
+  width: 1080px;
+  height: 1080px;
+  transform: scale(var(--preview-card-scale));
+  transform-origin: top left;
+  margin: 0;
 }
 
 .preview-cards-hint {

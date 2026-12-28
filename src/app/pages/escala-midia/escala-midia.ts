@@ -16,9 +16,14 @@ import { EscalaPreviewDownloadComponent } from '../../_components/escala-preview
 export class EscalaMidiaPage {
   mesAno: string = '';
   dias: Array<any> = [];
-  listaMidianitas : string[] = ['Fernando', 'Carol', 'Rafaela', 'Ana Julia', 'Maria Fernanda', 'Kauã', 'Brenda', 'Paola', 'Marcos', 'Diego'];
   campos: EscalaCampo[] = [
-    { label: 'Fotos e Postagens', listaMultipla: true, lista: this.listaMidianitas, icone: '📸' },
-    { label: 'Datashow', listaMultipla: true, lista: this.listaMidianitas, icone: '🖥️' },
+    { label: 'Computador', listaMultipla: true, lista: ['Paola', 'Ana Julia'], icone: '🖥️' },
+    {
+      label: 'Fotos',
+      listaMultipla: true,
+      lista: ['Lorena', 'Dayane', 'Habbi', 'Kauã', 'Ana Julia'],
+      icone: '📸',
+    },
+    { label: 'Postagem', listaMultipla: true, lista: ['Lorena', 'Raquel'], icone: '📱' },
   ];
 }
